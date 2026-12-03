@@ -1,0 +1,553 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R 29 0 R 31 0 R] /Count 14 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 1202 >>
+stream
+0.080 0.430 0.590 rg 52 808 491 8 re f
+BT /F2 9 Tf 0.380 0.450 0.530 rg 52 795 Td (RED ANTI-SOCIAL NET  /  GUIA TP2) Tj ET
+BT /F2 29 Tf 0.080 0.200 0.340 rg 52.0 758.0 Td (Persistencia documental \267 2026 \267 C2Red Anti-Social Net) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 724.0 Td (Gu\355a de estudio para la exposici\363n del TP2Idea central Una API REST de una red social que conserva el) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 711.0 Td (dominio del TP1 y migra la persistencia relacional a MongoDB, usando Mongoose, referencias entre) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 698.0 Td (documentos y reglas de integridad implementadas en la aplicaci\363n.Node.jsExpressMongoDBMongooseJoiRedis) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 681.0 Td (Material de repaso elaborado a partir del README y la estructura actual del proyecto.) Tj ET
+BT /F2 19 Tf 0.080 0.200 0.340 rg 52.0 659.0 Td (C\363mo usar esta gu\355a) Tj ET
+0.080 0.430 0.590 RG 1.5 w 52 652 m 543 652 l S
+0.380 0.450 0.530 RG 0.5 w 52 38 m 543 38 l S
+BT /F1 8 Tf 0.380 0.450 0.530 rg 52 24 Td (Material de estudio  |  TP2 Persistencia documental) Tj ET
+BT /F2 8 Tf 0.380 0.450 0.530 rg 498 24 Td (Pagina 1) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 1975 >>
+stream
+0.080 0.430 0.590 rg 52 808 491 8 re f
+BT /F2 9 Tf 0.380 0.450 0.530 rg 52 795 Td (RED ANTI-SOCIAL NET  /  GUIA TP2) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 784.0 Td (\225 Qu\351 problema resuelve el proyecto y qu\351 cambia respecto del TP1.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 767.0 Td (\225 Arquitectura de la API y recorrido de una solicitud.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 750.0 Td (\225 Modelo documental, relaciones y decisiones de persistencia.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 733.0 Td (\225 Validaciones, reglas de negocio y manejo de errores.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 716.0 Td (\225 Comentarios, im\341genes, transacciones, seguimiento y cach\351.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 699.0 Td (\225 Rutas, documentaci\363n, configuraci\363n y verificaci\363n.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 682.0 Td (\225 Glosario, preguntas posibles y guion breve para exponer.) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 660.0 Td (Consejo: para explicar una decisi\363n, vinculen siempre el dise\361o con el requerimiento: qu\351 se guarda, c\363mo se consulta y qu\351 debe pasar al borrar.Resumen en una frase) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 644.0 Td (Es el backend de una red social con usuarios, publicaciones, comentarios, im\341genes y etiquetas; la API) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 631.0 Td (valida cada operaci\363n, conserva relaciones consistentes entre documentos MongoDB y agrega) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 618.0 Td (funcionalidades de seguimiento y cach\351.) Tj ET
+BT /F2 19 Tf 0.080 0.200 0.340 rg 52.0 596.0 Td (1. Objetivo y migraci\363n desde TP1) Tj ET
+0.080 0.430 0.590 RG 1.5 w 52 589 m 543 589 l S
+0.380 0.450 0.530 RG 0.5 w 52 38 m 543 38 l S
+BT /F1 8 Tf 0.380 0.450 0.530 rg 52 24 Td (Material de estudio  |  TP2 Persistencia documental) Tj ET
+BT /F2 8 Tf 0.380 0.450 0.530 rg 498 24 Td (Pagina 2) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 3008 >>
+stream
+0.080 0.430 0.590 rg 52 808 491 8 re f
+BT /F2 9 Tf 0.380 0.450 0.530 rg 52 795 Td (RED ANTI-SOCIAL NET  /  GUIA TP2) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 784.0 Td (El TP2 mantiene el mismo dominio y los requerimientos funcionales de la primera entrega. El cambio) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 771.0 Td (principal es la capa de persistencia: antes se trabajaba con un modelo relacional y Sequelize; ahora se) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 758.0 Td (utiliza MongoDB como base documental y Mongoose como ODM.) Tj ET
+0.900 0.950 0.980 rg 52 723 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 730.0 Td (Aspecto \225 TP1 relacional \225 TP2 documental) Tj ET
+0.900 0.950 0.980 rg 52 699 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 706.0 Td (Persistencia \225 Tablas y filas \225 Colecciones y documentos BSON) Tj ET
+0.900 0.950 0.980 rg 52 664 491 32 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 682.0 Td (Relaciones \225 Claves for\341neas y tablas intermedias \225 Referencias a identificadores ObjectId administradas por la) Tj ET
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 671.0 Td (aplicaci\363n) Tj ET
+0.900 0.950 0.980 rg 52 640 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 647.0 Td (Acceso desde Node \225 Sequelize \225 Mongoose: schemas, modelos, consultas y validaciones) Tj ET
+0.900 0.950 0.980 rg 52 605 491 32 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 623.0 Td (Integridad entre entidades \225 Puede reforzarse con restricciones de la base \225 Se comprueba en middlewares y) Tj ET
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 612.0 Td (servicios/controladores) Tj ET
+0.900 0.950 0.980 rg 52 581 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 588.0 Td (Identificadores \225 Formato del modelo relacional \225 _id de MongoDB; la API valida el formato antes de consultar) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 575.0 Td (Se conserva la idea de una API REST: rutas HTTP, par\341metros, cuerpos JSON o multipart y c\363digos de) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 562.0 Td (estado. La migraci\363n no significa que MongoDB haga autom\341ticamente todo lo que hac\355a una base) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 549.0 Td (relacional; la aplicaci\363n debe verificar que las referencias apunten a entidades existentes.) Tj ET
+BT /F2 19 Tf 0.080 0.200 0.340 rg 52.0 527.0 Td (Detalle para decir con precisi\363n: el README presenta la migraci\363n TP1?TP2 como paso de Sequelize a Mongoose. En el checkout revisado, los archivos fuente aparecen con extensi\363n .js. Si la rama que presentan est\341 en TypeScript, describan el lenguaje de esa rama y no afirmen que esta copia es TypeScript sin comprobarlo.2. Arquitectura y recorrido de una solicitud) Tj ET
+0.080 0.430 0.590 RG 1.5 w 52 520 m 543 520 l S
+0.380 0.450 0.530 RG 0.5 w 52 38 m 543 38 l S
+BT /F1 8 Tf 0.380 0.450 0.530 rg 52 24 Td (Material de estudio  |  TP2 Persistencia documental) Tj ET
+BT /F2 8 Tf 0.380 0.450 0.530 rg 498 24 Td (Pagina 3) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 3710 >>
+stream
+0.080 0.430 0.590 rg 52 808 491 8 re f
+BT /F2 9 Tf 0.380 0.450 0.530 rg 52 795 Td (RED ANTI-SOCIAL NET  /  GUIA TP2) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 784.0 Td (La organizaci\363n separa responsabilidades. Las rutas definen el contrato HTTP; los middlewares validan) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 771.0 Td (datos y existencia; los controladores resuelven la operaci\363n; los modelos Mongoose representan) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 758.0 Td (documentos y se comunican con MongoDB. Algunas lecturas pasan adem\341s por Redis.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 741.0 Td (Cliente \(Postman / aplicaci\363n\) ? Express ? Router ? Middlewares ? Controller ? Mongoose ? MongoDBEn la) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 728.0 Td (consulta de listado de posts sin filtro tambi\351n puede intervenir Redis.) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 706.0 Td (Responsabilidades principales) Tj ET
+0.900 0.950 0.980 rg 52 672 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 679.0 Td (Capa \225 Responsabilidad \225 Ejemplos) Tj ET
+0.900 0.950 0.980 rg 52 648 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 655.0 Td (Entrada \225 Recibir m\351todo, ruta, par\341metros, cuerpo y archivos \225 Express, JSON, multipart) Tj ET
+0.900 0.950 0.980 rg 52 624 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 631.0 Td (Router \225 Conectar endpoint y secuencia de middlewares/controlador \225 src/routes/*Routes.js) Tj ET
+0.900 0.950 0.980 rg 52 589 491 32 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 607.0 Td (Middleware \225 Validar formato, reglas de entrada, existencia y relaciones \225 Joi, b\372squeda por ID, validaci\363n de) Tj ET
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 596.0 Td (imagen) Tj ET
+0.900 0.950 0.980 rg 52 554 491 32 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 572.0 Td (Controller \225 Ejecutar la operaci\363n de negocio y construir respuesta HTTP \225 CRUD de posts, usuarios, tags,) Tj ET
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 561.0 Td (comentarios) Tj ET
+0.900 0.950 0.980 rg 52 530 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 537.0 Td (Modelo \225 Definir forma, tipos, \355ndices y comportamiento documental \225 src/models) Tj ET
+0.900 0.950 0.980 rg 52 506 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 513.0 Td (Persistencia \225 Guardar y consultar documentos \225 MongoDB, con Redis como cach\351 adicional) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 495.0 Td (Ejemplo: crear un comentario) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 479.0 Td (\225 La ruta recibe el postId y el cuerpo.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 462.0 Td (\225 Se verifica que el ID tenga formato v\341lido y que el post exista.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 445.0 Td (\225 Joi valida los campos del comentario y las referencias necesarias.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 428.0 Td (\225 El controlador crea el documento Comment con referencias al usuario y al post.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 411.0 Td (\225 La API responde con el c\363digo y los datos correspondientes.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 394.0 Td (Esta separaci\363n evita repetir validaciones dentro de cada controlador y hace que cada parte tenga una) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 381.0 Td (tarea clara.) Tj ET
+BT /F2 19 Tf 0.080 0.200 0.340 rg 52.0 359.0 Td (3. Modelo documental) Tj ET
+0.080 0.430 0.590 RG 1.5 w 52 352 m 543 352 l S
+0.380 0.450 0.530 RG 0.5 w 52 38 m 543 38 l S
+BT /F1 8 Tf 0.380 0.450 0.530 rg 52 24 Td (Material de estudio  |  TP2 Persistencia documental) Tj ET
+BT /F2 8 Tf 0.380 0.450 0.530 rg 498 24 Td (Pagina 4) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 3821 >>
+stream
+0.080 0.430 0.590 rg 52 808 491 8 re f
+BT /F2 9 Tf 0.380 0.450 0.530 rg 52 795 Td (RED ANTI-SOCIAL NET  /  GUIA TP2) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 784.0 Td (Las entidades se almacenan en colecciones separadas y las relaciones se expresan mediante) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 771.0 Td (identificadores. Esta elecci\363n permite que comentarios e im\341genes crezcan sin hacer que el documento) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 758.0 Td (Post se vuelva indefinidamente grande y permite consultar cada entidad por separado.) Tj ET
+0.900 0.950 0.980 rg 52 723 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 730.0 Td (Entidad / colecci\363n \225 Qu\351 representa \225 Relaciones relevantes) Tj ET
+0.900 0.950 0.980 rg 52 688 491 32 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 706.0 Td (User \225 Cuenta con nickname \372nico, email y datos de acceso/perfil \225 Posts y comentarios asociados; listas de) Tj ET
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 695.0 Td (seguimiento) Tj ET
+0.900 0.950 0.980 rg 52 664 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 671.0 Td (Post \225 Publicaci\363n con descripci\363n y fecha \225 Referencia a su autor; referencias a tags asociados) Tj ET
+0.900 0.950 0.980 rg 52 640 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 647.0 Td (Comment \225 Texto de un usuario sobre una publicaci\363n y fecha \225 Referencias a User y Post) Tj ET
+0.900 0.950 0.980 rg 52 616 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 623.0 Td (Post_Images \225 Imagen cargada y sus metadatos/URL \225 Referencia al Post) Tj ET
+0.900 0.950 0.980 rg 52 592 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 599.0 Td (Tag \225 Etiqueta reutilizable del cat\341logo \225 Puede asociarse a muchos posts; Post conserva referencias) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 581.0 Td (\277Por qu\351 referencias?) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 565.0 Td (\225 Comentarios e im\341genes: pueden acumularse. Separarlos permite listarlos, borrarlos y filtrarlos sin) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 552.0 Td (agrandar el documento del post.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 535.0 Td (\225 Tags: una etiqueta puede reutilizarse; se mantiene un documento Tag y se asocia por ID a los posts.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 518.0 Td (\225 Autor: se referencia al usuario para no copiar sus datos en cada publicaci\363n.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 501.0 Td (\225 Seguimiento: se guarda la relaci\363n entre usuarios mediante identificadores, y la aplicaci\363n evita) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 488.0 Td (auto-seguimiento o duplicados seg\372n sus validaciones.) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 466.0 Td (Lo que MongoDB no hace por s\355 solo: no hay claves for\341neas que impidan guardar un ID inexistente. Por eso la API busca el usuario, post o tag y rechaza relaciones inv\341lidas antes de guardar.\315ndices y unicidad) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 450.0 Td (Nickname, email y nombre de tag requieren unicidad seg\372n las reglas del proyecto. La aplicaci\363n valida) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 437.0 Td (y maneja el conflicto; la base tambi\351n debe tener el \355ndice \372nico definido en el schema para protegerse) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 424.0 Td (ante solicitudes simult\341neas. Un duplicado se comunica con HTTP 409 Conflict.) Tj ET
+BT /F2 19 Tf 0.080 0.200 0.340 rg 52.0 402.0 Td (4. Validaci\363n y errores) Tj ET
+0.080 0.430 0.590 RG 1.5 w 52 395 m 543 395 l S
+0.380 0.450 0.530 RG 0.5 w 52 38 m 543 38 l S
+BT /F1 8 Tf 0.380 0.450 0.530 rg 52 24 Td (Material de estudio  |  TP2 Persistencia documental) Tj ET
+BT /F2 8 Tf 0.380 0.450 0.530 rg 498 24 Td (Pagina 5) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R >>
+endobj
+16 0 obj
+<< /Length 3121 >>
+stream
+0.080 0.430 0.590 rg 52 808 491 8 re f
+BT /F2 9 Tf 0.380 0.450 0.530 rg 52 795 Td (RED ANTI-SOCIAL NET  /  GUIA TP2) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 784.0 Td (Joi define qu\351 datos acepta cada operaci\363n. Los schemas se aplican en middlewares de Express, antes de) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 771.0 Td (llamar al controlador. Tambi\351n hay middlewares para validar ObjectId, buscar entidades y comprobar que) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 758.0 Td (una relaci\363n exista.) Tj ET
+0.900 0.950 0.980 rg 52 723 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 730.0 Td (Situaci\363n \225 Respuesta esperable \225 Qu\351 indica) Tj ET
+0.900 0.950 0.980 rg 52 699 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 706.0 Td (Cuerpo o par\341metro inv\341lido \225 400 Bad Request \225 El cliente debe corregir los datos) Tj ET
+0.900 0.950 0.980 rg 52 675 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 682.0 Td (Recurso buscado inexistente \225 404 Not Found \225 El ID puede ser v\341lido, pero no hay documento) Tj ET
+0.900 0.950 0.980 rg 52 651 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 658.0 Td (Nickname/email/tag duplicado \225 409 Conflict \225 La operaci\363n choca con una regla de unicidad) Tj ET
+0.900 0.950 0.980 rg 52 627 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 634.0 Td (Operaci\363n exitosa al crear \225 201 Created \225 Se cre\363 un recurso) Tj ET
+0.900 0.950 0.980 rg 52 603 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 610.0 Td (Operaci\363n exitosa sin contenido \225 204 No Content cuando corresponde \225 Se complet\363 sin cuerpo de respuesta) Tj ET
+0.900 0.950 0.980 rg 52 579 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 586.0 Td (Error inesperado de servidor \225 500 Internal Server Error \225 Falla no atribuible a datos v\341lidos del cliente) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 568.0 Td (Reglas que conviene poder explicar) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 552.0 Td (\225 Los identificadores tienen que tener formato v\341lido antes de consultar MongoDB.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 535.0 Td (\225 Un comentario no puede apuntar a un post o usuario inexistente.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 518.0 Td (\225 Un post no puede asociarse con un tag inexistente.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 501.0 Td (\225 Las rutas de actualizaci\363n validan los campos permitidos.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 484.0 Td (\225 El controlador recibe la solicitud ya validada y se concentra en la operaci\363n.) Tj ET
+BT /F2 19 Tf 0.080 0.200 0.340 rg 52.0 462.0 Td (No confundan un ID inv\341lido con un recurso ausente: el primer caso es un dato mal formado \(400\); el segundo es una b\372squeda v\341lida sin resultado \(404\).5. Funcionalidades del dominio) Tj ET
+0.080 0.430 0.590 RG 1.5 w 52 455 m 543 455 l S
+0.380 0.450 0.530 RG 0.5 w 52 38 m 543 38 l S
+BT /F1 8 Tf 0.380 0.450 0.530 rg 52 24 Td (Material de estudio  |  TP2 Persistencia documental) Tj ET
+BT /F2 8 Tf 0.380 0.450 0.530 rg 498 24 Td (Pagina 6) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 18 0 R >>
+endobj
+18 0 obj
+<< /Length 2679 >>
+stream
+0.080 0.430 0.590 rg 52 808 491 8 re f
+BT /F2 9 Tf 0.380 0.450 0.530 rg 52 795 Td (RED ANTI-SOCIAL NET  /  GUIA TP2) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 779.0 Td (Usuarios y contrase\361as) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 763.0 Td (Los usuarios se crean, consultan, actualizan y eliminan. Las contrase\361as se guardan como hash mediante) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 750.0 Td (bcryptjs, nunca como texto legible. El campo sensible se excluye de las consultas habituales con) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 737.0 Td (select: false. Si existen usuarios previos con contrase\361as en texto plano, el proyecto incluye el) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 724.0 Td (comando documentado npm run hash:existing-passwords para migrarlas una vez.) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 702.0 Td (Posts y tags) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 686.0 Td (Un post pertenece a un usuario, requiere descripci\363n y puede tener tags. El cat\341logo Tag es) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 673.0 Td (independiente. Asociar un tag modifica la relaci\363n del post; quitarlo del post no borra el tag del) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 660.0 Td (cat\341logo. La eliminaci\363n del cat\341logo requiere limpiar las asociaciones que lo referencian.) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 638.0 Td (Comentarios y antig\374edad) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 622.0 Td (Los comentarios se almacenan con su fecha. La visibilidad depende de COMMENT_MAX_AGE_MONTHS,) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 609.0 Td (configurada en el entorno. El valor debe ser un entero positivo. El estado visible/no visible se) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 596.0 Td (calcula al consultar a partir de la fecha: no se persiste como un dato independiente. El modelo define) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 583.0 Td (la propiedad virtual isVisible y las consultas por post devuelven los comentarios dentro del per\355odo) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 570.0 Td (permitido.) Tj ET
+BT /F2 19 Tf 0.080 0.200 0.340 rg 52.0 548.0 Td (Frase para la exposici\363n: \223La antig\374edad m\341xima es configurable y no guardamos un booleano que podr\355a quedar desactualizado; la visibilidad se deriva de la fecha del comentario\224.6. Im\341genes, borrados y transacciones) Tj ET
+0.080 0.430 0.590 RG 1.5 w 52 541 m 543 541 l S
+0.380 0.450 0.530 RG 0.5 w 52 38 m 543 38 l S
+BT /F1 8 Tf 0.380 0.450 0.530 rg 52 24 Td (Material de estudio  |  TP2 Persistencia documental) Tj ET
+BT /F2 8 Tf 0.380 0.450 0.530 rg 498 24 Td (Pagina 7) Tj ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 20 0 R >>
+endobj
+20 0 obj
+<< /Length 3880 >>
+stream
+0.080 0.430 0.590 rg 52 808 491 8 re f
+BT /F2 9 Tf 0.380 0.450 0.530 rg 52 795 Td (RED ANTI-SOCIAL NET  /  GUIA TP2) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 779.0 Td (Carga de im\341genes) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 763.0 Td (\225 El cliente env\355a el archivo como multipart en el campo imagen y especifica el post.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 746.0 Td (\225 Multer mantiene inicialmente el archivo en memoria.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 729.0 Td (\225 La validaci\363n comprueba el tama\361o m\341ximo de 5 MB y el contenido/formato admitido: JPEG, PNG, GIF o) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 716.0 Td (WebP.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 699.0 Td (\225 Se verifica que el post exista.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 682.0 Td (\225 El servidor escribe el archivo en uploads y guarda un documento Post_Images con la referencia al) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 669.0 Td (post.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 652.0 Td (\225 La aplicaci\363n publica los archivos desde /uploads.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 635.0 Td (Si falla el guardado de metadatos luego de escribir el archivo, el flujo intenta borrar el archivo para) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 622.0 Td (evitar dejar un archivo hu\351rfano.) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 600.0 Td (El problema de borrar en dos sistemas) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 584.0 Td (MongoDB puede agrupar cambios documentales en una transacci\363n; el sistema de archivos no participa de) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 571.0 Td (esa transacci\363n. Por eso el flujo confirma primero los cambios de MongoDB y luego limpia los archivos.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 558.0 Td (Si queda un archivo que no pudo borrarse, la respuesta informa las rutas en filesPendingCleanup para) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 545.0 Td (poder completar la limpieza.) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 523.0 Td (Por qu\351 hace falta replica set) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 507.0 Td (Las transacciones de MongoDB requieren un replica set. El proyecto usa Docker Compose con un replica) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 494.0 Td (set local de un nodo y contempla su inicializaci\363n. Es una configuraci\363n de desarrollo para habilitar) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 481.0 Td (transacciones; no equivale a una arquitectura de alta disponibilidad de producci\363n.) Tj ET
+0.900 0.950 0.980 rg 52 446 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 453.0 Td (Operaci\363n \225 Regla de limpieza) Tj ET
+0.900 0.950 0.980 rg 52 422 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 429.0 Td (Borrar un post \225 Eliminar relaciones/documentos dependientes y sus archivos, manteniendo consistencia.) Tj ET
+0.900 0.950 0.980 rg 52 398 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 405.0 Td (Borrar un usuario \225 Aplicar el borrado en cascada definido para sus posts y contenido relacionado.) Tj ET
+0.900 0.950 0.980 rg 52 374 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 381.0 Td (Desasociar un tag \225 Quitar la asociaci\363n del post y conservar el tag del cat\341logo.) Tj ET
+0.900 0.950 0.980 rg 52 350 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 357.0 Td (Borrar un tag del cat\341logo \225 Eliminar las referencias de los posts antes o dentro del mismo flujo transaccional.) Tj ET
+BT /F2 19 Tf 0.080 0.200 0.340 rg 52.0 339.0 Td (7. Seguimiento y cach\351) Tj ET
+0.080 0.430 0.590 RG 1.5 w 52 332 m 543 332 l S
+0.380 0.450 0.530 RG 0.5 w 52 38 m 543 38 l S
+BT /F1 8 Tf 0.380 0.450 0.530 rg 52 24 Td (Material de estudio  |  TP2 Persistencia documental) Tj ET
+BT /F2 8 Tf 0.380 0.450 0.530 rg 498 24 Td (Pagina 8) Tj ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 22 0 R >>
+endobj
+22 0 obj
+<< /Length 2234 >>
+stream
+0.080 0.430 0.590 rg 52 808 491 8 re f
+BT /F2 9 Tf 0.380 0.450 0.530 rg 52 795 Td (RED ANTI-SOCIAL NET  /  GUIA TP2) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 779.0 Td (Seguidores) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 763.0 Td (El proyecto agrega la posibilidad de que un usuario siga a otro y de consultar seguidores y seguidos.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 750.0 Td (En una base documental, los IDs permiten expresar esta relaci\363n sin una tabla intermedia SQL. Las) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 737.0 Td (operaciones verifican que los usuarios existan y que la relaci\363n solicitada sea v\341lida; las rutas) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 724.0 Td (permiten seguir y dejar de seguir.) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 702.0 Td (Redis: Cache-Aside) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 686.0 Td (El listado general de posts puede leerse desde Redis para reducir consultas repetidas a MongoDB. El) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 673.0 Td (flujo es:) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 656.0 Td (\225 La API busca la clave de cach\351 cache:posts:list.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 639.0 Td (\225 Si existe, devuelve el resultado cacheado.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 622.0 Td (\225 Si no existe, consulta MongoDB, guarda la respuesta en Redis y la devuelve.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 605.0 Td (\225 La entrada tiene TTL de 60 segundos y se invalida cuando una operaci\363n puede cambiar el listado.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 588.0 Td (La cach\351 se aplica solo al GET /posts sin filtro por usuario. Si Redis falla, la API debe poder seguir) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 575.0 Td (atendiendo la lectura desde MongoDB: Redis acelera la respuesta, pero no es la fuente de verdad.) Tj ET
+BT /F2 19 Tf 0.080 0.200 0.340 rg 52.0 553.0 Td (8. Endpoints y herramientas) Tj ET
+0.080 0.430 0.590 RG 1.5 w 52 546 m 543 546 l S
+0.380 0.450 0.530 RG 0.5 w 52 38 m 543 38 l S
+BT /F1 8 Tf 0.380 0.450 0.530 rg 52 24 Td (Material de estudio  |  TP2 Persistencia documental) Tj ET
+BT /F2 8 Tf 0.380 0.450 0.530 rg 498 24 Td (Pagina 9) Tj ET
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 24 0 R >>
+endobj
+24 0 obj
+<< /Length 4277 >>
+stream
+0.080 0.430 0.590 rg 52 808 491 8 re f
+BT /F2 9 Tf 0.380 0.450 0.530 rg 52 795 Td (RED ANTI-SOCIAL NET  /  GUIA TP2) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 784.0 Td (Las rutas se agrupan por recurso. La lista resume las familias principales; para el detalle exacto de) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 771.0 Td (par\341metros, cuerpos y respuestas, se consulta Swagger.) Tj ET
+0.900 0.950 0.980 rg 52 736 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 743.0 Td (Recurso \225 Operaciones disponibles) Tj ET
+0.900 0.950 0.980 rg 52 701 491 32 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 719.0 Td (Users \225 Crear, listar/consultar, actualizar y borrar usuarios; seguir/dejar de seguir; consultar followers y) Tj ET
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 708.0 Td (following.) Tj ET
+0.900 0.950 0.980 rg 52 677 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 684.0 Td (Posts \225 Crear, listar con filtro, consultar por ID, borrar; asociar y desasociar tags.) Tj ET
+0.900 0.950 0.980 rg 52 653 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 660.0 Td (Comments \225 Crear, consultar/listar, consultar por post con filtro de antig\374edad y borrar.) Tj ET
+0.900 0.950 0.980 rg 52 629 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 636.0 Td (Post images \225 Subir, listar/consultar, consultar por post y borrar im\341genes.) Tj ET
+0.900 0.950 0.980 rg 52 605 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 612.0 Td (Tags \225 Crear, listar/consultar, actualizar y borrar tags.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 599.0 Td (Los endpoints de consulta por post para comentarios e im\341genes usan la ruta GET /post/:postId dentro de) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 586.0 Td (sus respectivos routers. La combinaci\363n de base path del router y ruta relativa determina la URL) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 573.0 Td (completa.) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 551.0 Td (Swagger / OpenAPI) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 535.0 Td (La especificaci\363n YAML est\341 en src/docs/swagger.yaml y se sirve desde la aplicaci\363n, habitualmente en) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 522.0 Td (/api-docs. Debe describir endpoints, par\341metros, cuerpos, respuestas y errores para que el contrato se) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 509.0 Td (pueda explorar sin leer los controladores.) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 487.0 Td (Postman) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 471.0 Td (La colecci\363n Red-Anti-Social-Postman_collection.json contiene 33 requests para cubrir los endpoints y) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 458.0 Td (usa variables de colecci\363n para IDs. Para las cargas de im\341genes hay que seleccionar manualmente un) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 445.0 Td (archivo local en el campo correspondiente. Postman sirve para probar tanto recorridos exitosos como) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 432.0 Td (respuestas de error.) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 410.0 Td (Configuraci\363n y ejecuci\363n) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 394.0 Td (Los valores de entorno permiten configurar puerto, conexi\363n de MongoDB, Redis y meses m\341ximos de) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 381.0 Td (antig\374edad sin editar c\363digo. Docker Compose permite levantar los servicios locales. El README del) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 368.0 Td (proyecto re\372ne los pasos de preparaci\363n, inicializaci\363n de MongoDB, documentaci\363n y pruebas.) Tj ET
+BT /F2 19 Tf 0.080 0.200 0.340 rg 52.0 346.0 Td (Archivos para ubicar r\341pidamente src/index.js entrada del servidor \267 src/routes rutas \267 src/controllers l\363gica HTTP \267 src/middlewares validaci\363n/b\372squeda \267 src/models schemas y modelos \267 src/docs/swagger.yaml OpenAPI \267 compose.yaml servicios locales \267 README.md gu\355a e instrucciones.9. Pruebas y estado verificado) Tj ET
+0.080 0.430 0.590 RG 1.5 w 52 339 m 543 339 l S
+0.380 0.450 0.530 RG 0.5 w 52 38 m 543 38 l S
+BT /F1 8 Tf 0.380 0.450 0.530 rg 52 24 Td (Material de estudio  |  TP2 Persistencia documental) Tj ET
+BT /F2 8 Tf 0.380 0.450 0.530 rg 498 24 Td (Pagina 10) Tj ET
+endstream
+endobj
+25 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 26 0 R >>
+endobj
+26 0 obj
+<< /Length 2531 >>
+stream
+0.080 0.430 0.590 rg 52 808 491 8 re f
+BT /F2 9 Tf 0.380 0.450 0.530 rg 52 795 Td (RED ANTI-SOCIAL NET  /  GUIA TP2) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 784.0 Td (En la revisi\363n del proyecto realizada en este chat se verific\363 el siguiente estado:) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 767.0 Td (\225 La suite de pruebas automatizadas termin\363 con 7 de 7 pruebas aprobadas.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 750.0 Td (\225 Se hicieron recorridos de API para errores de duplicado de nickname \(409\) y cuerpo ausente \(400\).) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 733.0 Td (\225 Se comprob\363 que quitar un tag de un post no elimina el tag del cat\341logo.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 716.0 Td (\225 Se comprob\363 el rechazo de carga de imagen para un post inexistente y que no quedara archivo) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 703.0 Td (residual.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 686.0 Td (\225 Se verificaron operaciones de borrado directo y cascada con limpieza de archivos, adem\341s del borrado) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 673.0 Td (del cat\341logo de tags.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 656.0 Td (\225 La configuraci\363n de Compose fue validada y el conjunto de requests de Postman cubr\355a los 29) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 56.0 643.0 Td (endpoints del router.) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 621.0 Td (Alcance de esta gu\355a: resume el estado comprobado anteriormente en la conversaci\363n; no ejecut\351 de nuevo la suite al generar este PDF. Si el c\363digo cambi\363 desde esa verificaci\363n, conviene repetir las pruebas antes de presentar.C\363mo explicar un resultado de prueba) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 605.0 Td (No digan solamente \223anda\224: nombren el escenario, la regla esperada y la evidencia. Ejemplo: \223Al pedir) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 592.0 Td (una imagen para un post inexistente, la API devuelve 404 y no conserva el archivo porque se valida la) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 579.0 Td (existencia antes de persistirlo\224.) Tj ET
+BT /F2 19 Tf 0.080 0.200 0.340 rg 52.0 557.0 Td (10. Glosario para la exposici\363n) Tj ET
+0.080 0.430 0.590 RG 1.5 w 52 550 m 543 550 l S
+0.380 0.450 0.530 RG 0.5 w 52 38 m 543 38 l S
+BT /F1 8 Tf 0.380 0.450 0.530 rg 52 24 Td (Material de estudio  |  TP2 Persistencia documental) Tj ET
+BT /F2 8 Tf 0.380 0.450 0.530 rg 498 24 Td (Pagina 11) Tj ET
+endstream
+endobj
+27 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 28 0 R >>
+endobj
+28 0 obj
+<< /Length 2886 >>
+stream
+0.080 0.430 0.590 rg 52 808 491 8 re f
+BT /F2 9 Tf 0.380 0.450 0.530 rg 52 795 Td (RED ANTI-SOCIAL NET  /  GUIA TP2) Tj ET
+0.900 0.950 0.980 rg 52 766 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 773.0 Td (T\351rmino \225 Explicaci\363n simple) Tj ET
+0.900 0.950 0.980 rg 52 742 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 749.0 Td (API REST \225 Interfaz HTTP organizada por recursos y m\351todos como GET, POST, PATCH y DELETE.) Tj ET
+0.900 0.950 0.980 rg 52 718 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 725.0 Td (Documento \225 Registro de una colecci\363n MongoDB, con campos y valores, similar a un objeto.) Tj ET
+0.900 0.950 0.980 rg 52 694 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 701.0 Td (ODM \225 Herramienta que conecta objetos de la aplicaci\363n con documentos; aqu\355, Mongoose.) Tj ET
+0.900 0.950 0.980 rg 52 670 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 677.0 Td (ObjectId \225 Identificador que MongoDB asigna a cada documento.) Tj ET
+0.900 0.950 0.980 rg 52 646 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 653.0 Td (Referencia \225 Guardar el ID de otro documento en lugar de copiarlo o embeberlo.) Tj ET
+0.900 0.950 0.980 rg 52 622 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 629.0 Td (Middleware \225 Funci\363n de Express que procesa una solicitud antes del controlador.) Tj ET
+0.900 0.950 0.980 rg 52 598 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 605.0 Td (Schema \225 Definici\363n de campos, tipos, restricciones e \355ndices de un modelo Mongoose o reglas de Joi.) Tj ET
+0.900 0.950 0.980 rg 52 574 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 581.0 Td (Virtual \225 Propiedad calculada por Mongoose que no se guarda como campo real.) Tj ET
+0.900 0.950 0.980 rg 52 550 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 557.0 Td (Transacci\363n \225 Grupo de cambios que se confirman juntos o se revierten juntos dentro de MongoDB.) Tj ET
+0.900 0.950 0.980 rg 52 526 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 533.0 Td (Cache-Aside \225 Patr\363n donde la aplicaci\363n consulta cach\351 primero y carga desde la base si falta el dato.) Tj ET
+0.900 0.950 0.980 rg 52 502 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 509.0 Td (TTL \225 Tiempo de vida tras el cual una entrada de cach\351 vence.) Tj ET
+0.900 0.950 0.980 rg 52 478 491 21 re f
+BT /F1 8.5 Tf 0.140 0.200 0.280 rg 58.0 485.0 Td (Hash de contrase\361a \225 Representaci\363n no reversible usada para comparar credenciales sin guardar la clave legible.) Tj ET
+BT /F2 19 Tf 0.080 0.200 0.340 rg 52.0 467.0 Td (11. Preguntas que pueden hacer) Tj ET
+0.080 0.430 0.590 RG 1.5 w 52 460 m 543 460 l S
+0.380 0.450 0.530 RG 0.5 w 52 38 m 543 38 l S
+BT /F1 8 Tf 0.380 0.450 0.530 rg 52 24 Td (Material de estudio  |  TP2 Persistencia documental) Tj ET
+BT /F2 8 Tf 0.380 0.450 0.530 rg 498 24 Td (Pagina 12) Tj ET
+endstream
+endobj
+29 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 30 0 R >>
+endobj
+30 0 obj
+<< /Length 3443 >>
+stream
+0.080 0.430 0.590 rg 52 808 491 8 re f
+BT /F2 9 Tf 0.380 0.450 0.530 rg 52 795 Td (RED ANTI-SOCIAL NET  /  GUIA TP2) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 779.0 Td (\277Cu\341l es la diferencia m\341s importante con el TP1?) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 763.0 Td (La persistencia: se migra de tablas relacionales con Sequelize a documentos MongoDB modelados con) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 750.0 Td (Mongoose. El dominio y el contrato REST se buscan conservar.) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 728.0 Td (\277Por qu\351 no embebieron todos los comentarios dentro del post?) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 712.0 Td (Porque pueden crecer en cantidad y se consultan por separado, adem\341s de filtrarse por antig\374edad. La) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 699.0 Td (colecci\363n propia facilita administrar ese crecimiento.) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 677.0 Td (\277MongoDB garantiza que el post de un comentario exista?) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 661.0 Td (No mediante una clave for\341nea. El middleware de la API busca el post antes de crear el comentario y) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 648.0 Td (rechaza la operaci\363n si no existe.) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 626.0 Td (\277Qu\351 significa que la visibilidad sea virtual?) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 610.0 Td (Que se calcula a partir de la fecha y el l\355mite configurable al consultar; no se persiste un booleano) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 597.0 Td (que pueda quedar desactualizado.) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 575.0 Td (\277Por qu\351 usar transacciones?) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 559.0 Td (Para que los cambios relacionados en varias colecciones de MongoDB se confirmen o reviertan como una) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 546.0 Td (unidad, especialmente en borrados en cascada.) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 524.0 Td (\277La transacci\363n tambi\351n borra los archivos del disco?) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 508.0 Td (No. El filesystem es externo a MongoDB. Primero se confirma la transacci\363n y despu\351s se intenta borrar) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 495.0 Td (el archivo; si falla, se informa para limpieza pendiente.) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 473.0 Td (\277Redis contiene la informaci\363n definitiva?) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 457.0 Td (No. MongoDB es la fuente de verdad. Redis guarda una copia temporal para acelerar algunas lecturas y) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 444.0 Td (puede reconstruirse si expira o falla.) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 422.0 Td (\277C\363mo protege el proyecto las contrase\361as?) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 406.0 Td (Guarda hashes con bcryptjs y excluye el campo sensible de consultas comunes; no guarda la contrase\361a) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 393.0 Td (como texto legible.) Tj ET
+BT /F2 19 Tf 0.080 0.200 0.340 rg 52.0 371.0 Td (12. Guion breve para exponer) Tj ET
+0.080 0.430 0.590 RG 1.5 w 52 364 m 543 364 l S
+0.380 0.450 0.530 RG 0.5 w 52 38 m 543 38 l S
+BT /F1 8 Tf 0.380 0.450 0.530 rg 52 24 Td (Material de estudio  |  TP2 Persistencia documental) Tj ET
+BT /F2 8 Tf 0.380 0.450 0.530 rg 498 24 Td (Pagina 13) Tj ET
+endstream
+endobj
+31 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 32 0 R >>
+endobj
+32 0 obj
+<< /Length 3430 >>
+stream
+0.080 0.430 0.590 rg 52 808 491 8 re f
+BT /F2 9 Tf 0.380 0.450 0.530 rg 52 795 Td (RED ANTI-SOCIAL NET  /  GUIA TP2) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 784.0 Td (\223Nuestro proyecto es el backend de una red social llamada Anti-Social Net. En el TP2 mantuvimos el) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 771.0 Td (dominio del TP1, con usuarios, publicaciones, comentarios, im\341genes y etiquetas, pero migramos la) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 758.0 Td (persistencia a MongoDB y usamos Mongoose para definir los modelos y acceder a los documentos.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 741.0 Td (La API est\341 organizada en rutas, middlewares, controladores y modelos. Las rutas definen los endpoints;) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 728.0 Td (los middlewares validan datos con Joi, verifican IDs y existencia de las entidades; y los controladores) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 715.0 Td (ejecutan las operaciones. As\355 mantenemos separadas las responsabilidades.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 698.0 Td (En el modelo documental usamos colecciones separadas para usuarios, posts, comentarios, im\341genes y) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 685.0 Td (tags. Las relaciones se representan con ObjectIds. Elegimos referencias para comentarios e im\341genes) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 672.0 Td (porque pueden crecer y administrarse por separado. Como MongoDB no aplica claves for\341neas, la API) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 659.0 Td (verifica que cada referencia exista antes de guardar.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 642.0 Td (Tambi\351n resolvimos reglas espec\355ficas: los comentarios viejos se ocultan seg\372n una cantidad de meses) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 629.0 Td (configurable y la visibilidad se calcula desde su fecha. Las im\341genes se suben al servidor con) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 616.0 Td (validaci\363n de tipo y tama\361o. Para los borrados relacionados usamos transacciones de MongoDB, y luego) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 603.0 Td (limpiamos los archivos del disco, porque los archivos no forman parte de la transacci\363n.) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 586.0 Td (Como funcionalidades adicionales incorporamos seguimiento entre usuarios y una cach\351 Redis para el) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 573.0 Td (listado general de publicaciones. Redis usa una estrategia Cache-Aside con expiraci\363n e invalidaci\363n;) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 560.0 Td (MongoDB sigue siendo la fuente de verdad. La API se documenta con Swagger, se prueba con Postman y el) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 547.0 Td (README explica c\363mo configurar y levantar el entorno.\224) Tj ET
+BT /F2 12 Tf 0.080 0.430 0.590 rg 52.0 525.0 Td (Recordatorio final) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 509.0 Td (Si preguntan por una decisi\363n, respondan en este orden: requerimiento ? elecci\363n de dise\361o ? c\363mo se) Tj ET
+BT /F1 9.5 Tf 0.140 0.200 0.280 rg 52.0 496.0 Td (valida ? qu\351 ocurre al consultar o borrar.) Tj ET
+0.380 0.450 0.530 RG 0.5 w 52 38 m 543 38 l S
+BT /F1 8 Tf 0.380 0.450 0.530 rg 52 24 Td (Material de estudio  |  TP2 Persistencia documental) Tj ET
+BT /F2 8 Tf 0.380 0.450 0.530 rg 498 24 Td (Pagina 14) Tj ET
+endstream
+endobj
+xref
+0 33
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000211 00000 n 
+0000000308 00000 n 
+0000000410 00000 n 
+0000000546 00000 n 
+0000001800 00000 n 
+0000001936 00000 n 
+0000003963 00000 n 
+0000004100 00000 n 
+0000007161 00000 n 
+0000007299 00000 n 
+0000011062 00000 n 
+0000011200 00000 n 
+0000015074 00000 n 
+0000015212 00000 n 
+0000018386 00000 n 
+0000018524 00000 n 
+0000021256 00000 n 
+0000021394 00000 n 
+0000025327 00000 n 
+0000025465 00000 n 
+0000027752 00000 n 
+0000027890 00000 n 
+0000032220 00000 n 
+0000032358 00000 n 
+0000034942 00000 n 
+0000035080 00000 n 
+0000038019 00000 n 
+0000038157 00000 n 
+0000041653 00000 n 
+0000041791 00000 n 
+trailer
+<< /Size 33 /Root 1 0 R >>
+startxref
+45274
+%%EOF

@@ -1,0 +1,2175 @@
+openapi: 3.0.3
+info:
+  title: UnaHur Anti-Social Net
+  version: 2.0.0
+  description: API REST desarrollada con Node.js, Express y Mongoose, con persistencia en MongoDB. Los identificadores
+    de los recursos son ObjectId de MongoDB representados como strings hexadecimales de 24 caracteres.
+servers:
+- url: /
+  description: Servidor local
+tags:
+- name: Users
+  description: Gestión de usuarios
+- name: Posts
+  description: Gestión de publicaciones
+- name: Comments
+  description: Gestión de comentarios
+- name: PostImages
+  description: Gestión de imágenes de publicaciones
+- name: Tags
+  description: Gestión de etiquetas
+paths:
+  /users:
+    post:
+      tags:
+      - Users
+      summary: Create a user
+      description: Crea un usuario. nickName y email deben ser únicos.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUser'
+      responses:
+        '201':
+          description: User successfully created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserCreatedResponse'
+        '400':
+          $ref: '#/components/responses/InvalidUserData'
+        '409':
+          $ref: '#/components/responses/UserConflict'
+        '500':
+          description: Error checking the email or creating the user.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                checkingEmail:
+                  value:
+                    message: Error checking user email.
+                creatingUser:
+                  value:
+                    message: Error creating the user.
+    get:
+      tags:
+      - Users
+      summary: Get all users
+      description: Returns all registered users without passwords.
+      responses:
+        '200':
+          description: Users retrieved successfully.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+        '500':
+          $ref: '#/components/responses/ErrorGettingUsers'
+  /users/{id}:
+    parameters:
+    - $ref: '#/components/parameters/UserId'
+    get:
+      tags:
+      - Users
+      summary: Get user by ID
+      description: Returns a user by its ID.
+      responses:
+        '200':
+          description: User found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/InvalidId'
+        '404':
+          $ref: '#/components/responses/UserNotFound'
+        '500':
+          $ref: '#/components/responses/ErrorGettingUser'
+    patch:
+      tags:
+      - Users
+      summary: Update a user
+      description: Updates one or more fields of an existing user.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUser'
+      responses:
+        '200':
+          description: User successfully updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+              example:
+                message: Successfully updated!!
+        '400':
+          description: Invalid user ID or invalid update data.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                - $ref: '#/components/schemas/Error'
+                - $ref: '#/components/schemas/ValidationError'
+              examples:
+                invalidId:
+                  summary: Invalid user ID
+                  value:
+                    message: The ID must be a valid ObjectId.
+                nicknameTooShort:
+                  summary: Nickname too short
+                  value:
+                    message: Invalid data.
+                    error: The nickname must be at least 3 characters.
+                invalidEmail:
+                  summary: Invalid email format
+                  value:
+                    message: Invalid data.
+                    error: The email must have a valid format.
+                invalidPassword:
+                  summary: Invalid password format
+                  value:
+                    message: Invalid data.
+                    error: The password must contain at least one uppercase letter, one number, one special character
+                      and no spaces.
+        '404':
+          $ref: '#/components/responses/UserNotFound'
+        '409':
+          $ref: '#/components/responses/UserConflict'
+        '500':
+          description: Error getting, validating or updating the user.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                gettingUser:
+                  value:
+                    message: Error getting user.
+                checkingEmail:
+                  value:
+                    message: Error checking user email.
+                updatingUser:
+                  value:
+                    message: Error updating user.
+    delete:
+      tags:
+      - Users
+      summary: Delete a user
+      description: Elimina en una transacción MongoDB el usuario, sus publicaciones, comentarios e imágenes asociadas y limpia las relaciones de seguimiento. Los archivos se borran después; los que no puedan eliminarse se informan en filesPendingCleanup.
+      responses:
+        '200':
+          description: User successfully deleted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeleteWithCleanup'
+              example:
+                message: User successfully deleted!!
+                filesPendingCleanup: []
+        '400':
+          $ref: '#/components/responses/InvalidId'
+        '404':
+          $ref: '#/components/responses/UserNotFound'
+        '500':
+          description: Error getting or deleting the user.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                gettingUser:
+                  value:
+                    message: Error getting user.
+                deletingUser:
+                  value:
+                    message: Error deleting user.
+  /users/{id}/follow/{targetId}:
+    parameters:
+    - $ref: '#/components/parameters/Id'
+    - name: targetId
+      in: path
+      required: true
+      description: MongoDB ObjectId del usuario objetivo (24 caracteres hexadecimales).
+      schema:
+        type: string
+        pattern: ^[a-fA-F0-9]{24}$
+      example: 6af25cf0fd2611c50ce23786
+    post:
+      tags:
+      - Users
+      summary: Follow a user
+      description: Creates a following relationship between the user identified by id and the target user.
+      responses:
+        '201':
+          description: User followed successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+              example:
+                message: User followed successfully.
+        '400':
+          description: ObjectId inválido o intento de seguirse a sí mismo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                invalidId:
+                  value:
+                    message: Invalid data.
+                    error: The user ID must be a valid ObjectId.
+                selfFollow:
+                  value:
+                    message: You cannot follow yourself.
+        '404':
+          description: User or target user not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                userNotFound:
+                  value:
+                    message: User not found.
+                targetNotFound:
+                  value:
+                    message: User to follow not found.
+        '409':
+          description: El usuario ya sigue al usuario objetivo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: You are already following this user.
+        '500':
+          description: Error searching users or creating the following relationship.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Error following user.
+    delete:
+      tags:
+      - Users
+      summary: Unfollow a user
+      description: Removes the following relationship between the user identified by id and the target user.
+      responses:
+        '200':
+          description: User unfollowed successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+              example:
+                message: User unfollowed successfully.
+        '400':
+          description: ObjectId inválido o intento de seguirse a sí mismo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                invalidId:
+                  value:
+                    message: Invalid data.
+                    error: The user ID must be a valid ObjectId.
+                selfFollow:
+                  value:
+                    message: You cannot follow yourself.
+        '404':
+          description: User, target user or following relationship not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                userNotFound:
+                  value:
+                    message: User not found.
+                targetNotFound:
+                  value:
+                    message: User to follow not found.
+                relationshipNotFound:
+                  value:
+                    message: You are not following this user.
+        '500':
+          description: Error searching users or removing the following relationship.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Error unfollowing user.
+        '409':
+          description: El usuario ya sigue al usuario objetivo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: You are already following this user.
+  /users/{id}/following:
+    parameters:
+    - $ref: '#/components/parameters/UserId'
+    get:
+      tags:
+      - Users
+      summary: Get followed users
+      description: Devuelve los usuarios seguidos o seguidores del usuario indicado. Cada elemento incluye _id,
+        nickName y email.
+      responses:
+        '200':
+          description: Followed users retrieved successfully.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserFollowRelation'
+        '400':
+          $ref: '#/components/responses/InvalidId'
+        '404':
+          $ref: '#/components/responses/UserNotFound'
+        '500':
+          description: Error getting followed users.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Error getting followed users.
+  /users/{id}/followers:
+    parameters:
+    - $ref: '#/components/parameters/UserId'
+    get:
+      tags:
+      - Users
+      summary: Get followers
+      description: Devuelve los usuarios seguidos o seguidores del usuario indicado. Cada elemento incluye _id,
+        nickName y email.
+      responses:
+        '200':
+          description: Followers retrieved successfully.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserFollowRelation'
+        '400':
+          $ref: '#/components/responses/InvalidId'
+        '404':
+          $ref: '#/components/responses/UserNotFound'
+        '500':
+          description: Error getting followers.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Error getting followers.
+  /posts:
+    get:
+      tags:
+        - Posts
+      summary: Get posts
+      description: Returns all posts with their users and associated tags. If the optional userId query parameter is provided, only posts created by that user are returned.
+      parameters:
+        - name: userId
+          in: query
+          required: false
+          description: Optional MongoDB ObjectId of the user. When provided, the endpoint returns only that user's posts.
+          schema:
+            type: string
+            pattern: ^[a-fA-F0-9]{24}$
+          example: 6af2573ffd2611c50ce23782
+      responses:
+        '200':
+          description: Posts retrieved successfully. Returns an empty array if the user has no posts.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PostListItem'
+              examples:
+                allPosts:
+                  summary: All posts
+                  value:
+                    - _id: 6af2573ffd2611c50ce23783
+                      description: Mi primer post!!
+                      user:
+                        _id: 6af2573ffd2611c50ce23782
+                        nickName: Matias
+                      tags:
+                        - _id: 6af2573ffd2611c50ce23784
+                          name: Programación
+                postsByUser:
+                  summary: Posts filtered by userId
+                  value:
+                    - _id: 6af2573ffd2611c50ce23783
+                      description: Mi primer post!!
+                      user:
+                        _id: 6af2573ffd2611c50ce23782
+                        nickName: Matias
+                      tags:
+                        - _id: 6af2573ffd2611c50ce23784
+                          name: Programación
+                noPosts:
+                  summary: User without posts
+                  value: []
+        '500':
+          $ref: '#/components/responses/ErrorGettingPosts'
+    post:
+      tags:
+      - Posts
+      summary: Create a post
+      description: Creates a post and optionally associates existing tags.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePost'
+      responses:
+        '201':
+          description: Post successfully created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PostCreatedResponse'
+        '400':
+          $ref: '#/components/responses/InvalidPostData'
+        '404':
+          description: User or one or more tags not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                userNotFound:
+                  value:
+                    message: User not found.
+                tagsNotFound:
+                  value:
+                    message: One or more tags were not found.
+        '500':
+          description: Error getting the user, tags or creating the post.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                gettingUser:
+                  value:
+                    message: Error getting user.
+                gettingTags:
+                  value:
+                    message: Error getting tags.
+                creatingPost:
+                  value:
+                    message: Error creating post.
+  /posts/{id}:
+    parameters:
+    - $ref: '#/components/parameters/PostId'
+    get:
+      tags:
+      - Posts
+      summary: Get post by ID
+      description: Devuelve la publicación con su usuario, etiquetas, imágenes y comentarios cuyo virtual isVisible sea verdadero. COMMENT_MAX_AGE_MONTHS configura la antigüedad máxima y su valor predeterminado es 6 meses.
+      responses:
+        '200':
+          description: Post found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PostDetail'
+        '400':
+          $ref: '#/components/responses/InvalidId'
+        '404':
+          $ref: '#/components/responses/PostNotFound'
+        '500':
+          $ref: '#/components/responses/ErrorGettingPost'
+    delete:
+      tags:
+      - Posts
+      summary: Delete a post
+      description: Elimina en una transacción MongoDB la publicación, comentarios y registros de imágenes asociados. Luego intenta borrar los archivos; los que no puedan eliminarse se informan en filesPendingCleanup.
+      responses:
+        '200':
+          description: Post successfully deleted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeleteWithCleanup'
+              example:
+                message: Post successfully deleted.
+                filesPendingCleanup: []
+        '400':
+          $ref: '#/components/responses/InvalidId'
+        '404':
+          $ref: '#/components/responses/PostNotFound'
+        '500':
+          description: Error getting or deleting the post.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                gettingPost:
+                  value:
+                    message: Error getting post.
+                deletingPost:
+                  value:
+                    message: Error deleting post.
+  /posts/{id}/tags:
+    parameters:
+    - $ref: '#/components/parameters/PostId'
+    post:
+      tags:
+      - Posts
+      summary: Associate tags with a post
+      description: 'Associates one or more existing tags with a post without replacing its current tags.
+
+        '
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddPostTags'
+      responses:
+        '200':
+          description: Tags successfully associated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PostTagsResponse'
+        '400':
+          description: Invalid post ID or invalid tag IDs.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                - $ref: '#/components/schemas/Error'
+                - $ref: '#/components/schemas/ValidationError'
+              examples:
+                invalidId:
+                  summary: Invalid post ID
+                  value:
+                    message: The ID must be a valid ObjectId.
+                tagIdsRequired:
+                  summary: tagIds is mandatory
+                  value:
+                    message: Invalid data.
+                    error: tagIds is mandatory.
+                invalidTagIds:
+                  summary: tagIds must be an array
+                  value:
+                    message: Invalid data.
+                    error: tagIds must be an array.
+                emptyTagIds:
+                  summary: At least one tag ID is required
+                  value:
+                    message: Invalid data.
+                    error: At least one tag ID is required.
+                duplicateTagIds:
+                  summary: Repeated tag IDs
+                  value:
+                    message: Invalid data.
+                    error: Tag IDs cannot be repeated.
+        '404':
+          description: Post or one or more tags not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                postNotFound:
+                  value:
+                    message: Post not found.
+                tagsNotFound:
+                  value:
+                    message: One or more tags were not found.
+        '500':
+          description: Error getting the post, tags or associating tags.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                gettingPost:
+                  value:
+                    message: Error getting post.
+                gettingTags:
+                  value:
+                    message: Error getting tags.
+                addingTags:
+                  value:
+                    message: Error associating tags with the post.
+  /posts/{id}/tags/{tagId}:
+    parameters:
+    - $ref: '#/components/parameters/PostId'
+    - name: tagId
+      in: path
+      required: true
+      description: ObjectId de la etiqueta asociada que se quiere quitar.
+      schema:
+        type: string
+        pattern: ^[a-fA-F0-9]{24}$
+    delete:
+      tags:
+      - Posts
+      summary: Remove a tag association from a post
+      description: Quita la etiqueta de este post y conserva el documento Tag y sus asociaciones con otras publicaciones.
+      responses:
+        '200':
+          description: Tag association removed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+              example:
+                message: Tag successfully removed from the post.
+        '400':
+          description: El identificador no es un ObjectId válido.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: The tag ID must be a valid ObjectId.
+        '404':
+          description: Post no encontrado o etiqueta no asociada a este post.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                postNotFound:
+                  value:
+                    message: Post not found.
+                associationNotFound:
+                  value:
+                    message: The tag is not associated with this post.
+        '500':
+          description: Error al quitar la asociación.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: Error removing tag from the post.
+  /comments:
+    post:
+      tags:
+      - Comments
+      summary: Create a comment
+      description: Creates a comment associated with an existing user and post.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateComment'
+      responses:
+        '201':
+          description: Comment successfully created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommentCreatedResponse'
+        '400':
+          $ref: '#/components/responses/InvalidCommentData'
+        '404':
+          description: User or post not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                userNotFound:
+                  value:
+                    message: User not found.
+                postNotFound:
+                  value:
+                    message: Post not found.
+        '500':
+          description: Error getting user, post or creating comment.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                gettingUser:
+                  value:
+                    message: Error getting user.
+                gettingPost:
+                  value:
+                    message: Error getting post.
+                creatingComment:
+                  value:
+                    message: Error creating comment.
+    get:
+      tags:
+      - Comments
+      summary: Get all comments
+      description: 'Returns all comments. This endpoint does not filter comments by age.
+
+        '
+      responses:
+        '200':
+          description: Comments retrieved successfully.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Comment'
+        '500':
+          $ref: '#/components/responses/ErrorGettingComments'
+  /comments/{id}:
+    parameters:
+    - $ref: '#/components/parameters/CommentId'
+    get:
+      tags:
+      - Comments
+      summary: Get comment by ID
+      description: Returns a comment by its ID.
+      responses:
+        '200':
+          description: Comment found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Comment'
+        '400':
+          $ref: '#/components/responses/InvalidId'
+        '404':
+          $ref: '#/components/responses/CommentNotFound'
+        '500':
+          $ref: '#/components/responses/ErrorGettingComment'
+    delete:
+      tags:
+      - Comments
+      summary: Delete a comment
+      description: Deletes an existing comment.
+      responses:
+        '200':
+          description: Comment successfully deleted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+              example:
+                message: Comment successfully deleted!!
+        '400':
+          $ref: '#/components/responses/InvalidId'
+        '404':
+          $ref: '#/components/responses/CommentNotFound'
+        '500':
+          description: Error getting or deleting the comment.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                gettingComment:
+                  value:
+                    message: Error getting comment.
+                deletingComment:
+                  value:
+                    message: Error deleting comment.
+  /comments/post/{postId}:
+    parameters:
+    - name: postId
+      in: path
+      required: true
+      description: ObjectId de la publicación cuyos comentarios visibles se consultan.
+      schema:
+        type: string
+        pattern: ^[a-fA-F0-9]{24}$
+    get:
+      tags:
+      - Comments
+      summary: Get visible comments by post
+      description: Busca la publicación y devuelve sus comentarios visibles usando el virtual isVisible y la configuración COMMENT_MAX_AGE_MONTHS.
+      responses:
+        '200':
+          description: Comentarios visibles de la publicación; puede ser una lista vacía.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CommentByPost'
+        '400':
+          description: postId no es un ObjectId válido.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: The ID must be a valid ObjectId.
+        '404':
+          $ref: '#/components/responses/PostNotFound'
+        '500':
+          description: Error al consultar la publicación o sus comentarios.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                gettingPost:
+                  value:
+                    message: Error getting post.
+                gettingComments:
+                  value:
+                    message: Error getting comments by post.
+  /postImages:
+    post:
+      tags:
+      - PostImages
+      summary: Upload an image to a post
+      description: Sube una imagen al servidor y crea el registro asociado a una publicación existente. Enviar multipart/form-data con imagen y postId. Se aceptan JPEG, PNG, GIF y WebP comprobados por su contenido, hasta 5 MB. El archivo se mantiene en memoria hasta completar las validaciones.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UploadPostImage'
+      responses:
+        '201':
+          description: Post image successfully created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PostImageCreatedResponse'
+        '400':
+          $ref: '#/components/responses/InvalidPostImageData'
+        '404':
+          $ref: '#/components/responses/PostNotFound'
+        '500':
+          description: Error getting the post or creating the post image.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                gettingPost:
+                  value:
+                    message: Error getting post.
+                creatingPostImage:
+                  value:
+                    message: Error creating postImage.
+    get:
+      tags:
+      - PostImages
+      summary: Get all post images
+      description: Returns all registered post images.
+      responses:
+        '200':
+          description: Post images retrieved successfully.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PostImage'
+        '500':
+          $ref: '#/components/responses/ErrorGettingPostImages'
+  /postImages/post/{postId}:
+    parameters:
+    - name: postId
+      in: path
+      required: true
+      description: ObjectId de la publicación cuyas imágenes se consultan.
+      schema:
+        type: string
+        pattern: ^[a-fA-F0-9]{24}$
+    get:
+      tags:
+      - PostImages
+      summary: Get images by post
+      description: Verifica que exista la publicación y devuelve sus imágenes registradas; una publicación sin imágenes devuelve una lista vacía.
+      responses:
+        '200':
+          description: Imágenes de la publicación.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PostImage'
+        '400':
+          $ref: '#/components/responses/InvalidId'
+        '404':
+          $ref: '#/components/responses/PostNotFound'
+        '500':
+          description: Error al consultar la publicación o sus imágenes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                gettingPost:
+                  value:
+                    message: Error getting post.
+                gettingImages:
+                  value:
+                    message: Error getting postImages by post.
+  /postImages/{id}:
+    parameters:
+    - $ref: '#/components/parameters/PostImageId'
+    get:
+      tags:
+      - PostImages
+      summary: Get post image by ID
+      description: Returns a post image by its ID.
+      responses:
+        '200':
+          description: Post image found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PostImage'
+        '400':
+          $ref: '#/components/responses/InvalidId'
+        '404':
+          $ref: '#/components/responses/PostImageNotFound'
+        '500':
+          $ref: '#/components/responses/ErrorGettingPostImage'
+    delete:
+      tags:
+      - PostImages
+      summary: Delete a post image
+      description: 'Deletes an existing post image record and attempts to delete its corresponding file from the
+        server. If the file is already missing, the request can still succeed. Other file deletion errors are logged
+        and do not prevent a successful response once the database record is deleted.
+
+        '
+      responses:
+        '200':
+          description: Post image successfully deleted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+              example:
+                message: PostImage successfully deleted!!
+        '400':
+          $ref: '#/components/responses/InvalidId'
+        '404':
+          $ref: '#/components/responses/PostImageNotFound'
+        '500':
+          description: Error getting or deleting the post image.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                gettingPostImage:
+                  value:
+                    message: Error getting postImage.
+                deletingPostImage:
+                  value:
+                    message: Error deleting postImage.
+  /tags:
+    post:
+      tags:
+      - Tags
+      summary: Create a tag
+      description: Crea una etiqueta con nombre único.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTag'
+      responses:
+        '201':
+          description: Tag successfully created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TagCreatedResponse'
+        '400':
+          $ref: '#/components/responses/InvalidTagData'
+        '409':
+          $ref: '#/components/responses/TagConflict'
+        '500':
+          description: Error checking tag name or creating the tag.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                checkingTagName:
+                  value:
+                    message: Error checking tag name.
+                creatingTag:
+                  value:
+                    message: Error creating tag.
+    get:
+      tags:
+      - Tags
+      summary: Get all tags
+      description: Returns all registered tags.
+      responses:
+        '200':
+          description: Tags retrieved successfully.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Tag'
+        '500':
+          $ref: '#/components/responses/ErrorGettingAllTags'
+  /tags/{id}:
+    parameters:
+    - $ref: '#/components/parameters/TagId'
+    get:
+      tags:
+      - Tags
+      summary: Get tag by ID
+      description: Returns a tag by its ID.
+      responses:
+        '200':
+          description: Tag found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tag'
+        '400':
+          $ref: '#/components/responses/InvalidId'
+        '404':
+          $ref: '#/components/responses/TagNotFound'
+        '500':
+          $ref: '#/components/responses/ErrorGettingTag'
+    delete:
+      tags:
+      - Tags
+      summary: Delete a tag
+      description: Elimina la etiqueta y la desasocia de todas las publicaciones que la tenían.
+      responses:
+        '200':
+          description: Tag successfully deleted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+              example:
+                message: Tag successfully deleted!!
+        '400':
+          $ref: '#/components/responses/InvalidId'
+        '404':
+          $ref: '#/components/responses/TagNotFound'
+        '500':
+          description: Error getting or deleting the tag.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                gettingTag:
+                  value:
+                    message: Error getting tag.
+                deletingTag:
+                  value:
+                    message: Error deleting tag.
+components:
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      description: MongoDB ObjectId del recurso (string hexadecimal de 24 caracteres).
+      schema:
+        type: string
+        pattern: ^[a-fA-F0-9]{24}$
+      example: 6af2573ffd2611c50ce23782
+    UserId:
+      name: id
+      in: path
+      required: true
+      description: ObjectId existente en la colección correspondiente (24 caracteres hexadecimales).
+      schema:
+        type: string
+        pattern: ^[a-fA-F0-9]{24}$
+      example: 6af2573ffd2611c50ce23782
+    PostId:
+      name: id
+      in: path
+      required: true
+      description: ObjectId existente en la colección correspondiente (24 caracteres hexadecimales).
+      schema:
+        type: string
+        pattern: ^[a-fA-F0-9]{24}$
+      example: 6af28197fd2611c50ce23788
+    CommentId:
+      name: id
+      in: path
+      required: true
+      description: ObjectId existente en la colección correspondiente (24 caracteres hexadecimales).
+      schema:
+        type: string
+        pattern: ^[a-fA-F0-9]{24}$
+      example: 6af2869efd2611c50ce2378e
+    PostImageId:
+      name: id
+      in: path
+      required: true
+      description: ObjectId existente en la colección correspondiente (24 caracteres hexadecimales).
+      schema:
+        type: string
+        pattern: ^[a-fA-F0-9]{24}$
+      example: 6af2826fd2611c50ce2378c
+    TagId:
+      name: id
+      in: path
+      required: true
+      description: ObjectId existente en la colección correspondiente (24 caracteres hexadecimales).
+      schema:
+        type: string
+        pattern: ^[a-fA-F0-9]{24}$
+      example: 6af2823cfd2611c50ce23789
+  schemas:
+    Message:
+      type: object
+      required:
+      - message
+      properties:
+        message:
+          type: string
+          example: Operation completed successfully.
+    DeleteWithCleanup:
+      type: object
+      required:
+      - message
+      - filesPendingCleanup
+      properties:
+        message:
+          type: string
+        filesPendingCleanup:
+          type: array
+          description: Rutas de archivos que no pudieron eliminarse después de confirmar la transacción.
+          items:
+            type: string
+          example: []
+    Error:
+      type: object
+      required:
+      - message
+      properties:
+        message:
+          type: string
+    ValidationError:
+      type: object
+      required:
+      - message
+      - error
+      properties:
+        message:
+          type: string
+          example: Invalid data.
+        error:
+          type: string
+          description: Mensaje específico devuelto por Joi.
+    User:
+      type: object
+      required:
+      - _id
+      - nickName
+      - email
+      properties:
+        _id:
+          type: string
+          pattern: ^[a-fA-F0-9]{24}$
+          example: 6af2573ffd2611c50ce23782
+        nickName:
+          type: string
+          example: Juan
+        email:
+          type: string
+          format: email
+          example: juan@gmail.com
+    CreateUser:
+      type: object
+      required:
+      - nickName
+      - email
+      - password
+      properties:
+        nickName:
+          type: string
+          minLength: 3
+          maxLength: 30
+          example: Juan
+        email:
+          type: string
+          format: email
+          example: juan@gmail.com
+        password:
+          type: string
+          format: password
+          minLength: 8
+          maxLength: 100
+          pattern: ^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s])\S+$
+          description: 'Must contain at least one uppercase letter, one number, one special character and no spaces. The API stores a bcrypt hash and never returns the password.
+
+            '
+          example: Juan0808@
+    UpdateUser:
+      type: object
+      minProperties: 1
+      description: At least one field must be provided.
+      properties:
+        nickName:
+          type: string
+          minLength: 3
+          maxLength: 30
+          example: Nicolas
+        email:
+          type: string
+          format: email
+          example: nicolas@gmail.com
+        password:
+          type: string
+          format: password
+          minLength: 8
+          maxLength: 100
+          pattern: ^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s])\S+$
+          example: Nicolas2026+
+    UserCreatedResponse:
+      type: object
+      properties:
+        message:
+          type: string
+          example: Successfully created user!!
+        user:
+          $ref: '#/components/schemas/User'
+    UserFollowRelation:
+      type: object
+      required:
+      - _id
+      - nickName
+      - email
+      properties:
+        _id:
+          type: string
+          pattern: ^[a-fA-F0-9]{24}$
+          example: 6af25cf0fd2611c50ce23786
+        nickName:
+          type: string
+          example: Nicolas
+        email:
+          type: string
+          format: email
+          example: nicolas@gmail.com
+    Tag:
+      type: object
+      required:
+      - _id
+      - name
+      properties:
+        _id:
+          type: string
+          pattern: ^[a-fA-F0-9]{24}$
+          example: 6af2586bfd2611c50ce23783
+        name:
+          type: string
+          example: Tecnologia
+    CreateTag:
+      type: object
+      required:
+      - name
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 50
+          example: Universidad
+    TagCreatedResponse:
+      type: object
+      properties:
+        message:
+          type: string
+          example: Successfully created tag!!
+        tag:
+          $ref: '#/components/schemas/Tag'
+    PostImage:
+      type: object
+      required:
+      - _id
+      - url
+      - postId
+      properties:
+        _id:
+          type: string
+          pattern: ^[a-fA-F0-9]{24}$
+          example: 6af2826fd2611c50ce2378c
+        url:
+          type: string
+          description: Ruta relativa de la imagen almacenada en el servidor.
+          example: /uploads/posts/1794278950602-670379254.jpg
+        postId:
+          type: string
+          pattern: ^[a-fA-F0-9]{24}$
+          example: 6af28197fd2611c50ce23788
+    UploadPostImage:
+      type: object
+      required:
+      - imagen
+      - postId
+      properties:
+        imagen:
+          type: string
+          format: binary
+          description: Archivo de imagen (MIME image/*), máximo 5 MB.
+        postId:
+          type: string
+          pattern: ^[a-fA-F0-9]{24}$
+          description: ObjectId de la publicación a la que se asociará la imagen.
+          example: 6af28197fd2611c50ce23788
+    PostImageCreatedResponse:
+      type: object
+      properties:
+        message:
+          type: string
+          example: Successfully created postImage!!
+        postImage:
+          $ref: '#/components/schemas/PostImage'
+    Comment:
+      type: object
+      required:
+      - _id
+      - content
+      - userId
+      - postId
+      properties:
+        _id:
+          type: string
+          pattern: ^[a-fA-F0-9]{24}$
+          example: 6af2869efd2611c50ce2378e
+        content:
+          type: string
+          example: ¡Suerte en el parcial!
+          description: 'Ejemplo existente: Juan comenta la publicación de Nicolás.'
+        userId:
+          type: string
+          pattern: ^[a-fA-F0-9]{24}$
+          example: 6af25cf0fd2611c50ce23786
+        postId:
+          type: string
+          pattern: ^[a-fA-F0-9]{24}$
+          example: 6af28197fd2611c50ce23788
+    CommentByPost:
+      type: object
+      required:
+      - _id
+      - content
+      - userId
+      - postId
+      - createdAt
+      properties:
+        _id:
+          type: string
+          pattern: ^[a-fA-F0-9]{24}$
+        content:
+          type: string
+        userId:
+          $ref: '#/components/schemas/PostUser'
+        postId:
+          type: string
+          pattern: ^[a-fA-F0-9]{24}$
+        createdAt:
+          type: string
+          format: date-time
+    CreateComment:
+      type: object
+      required:
+      - content
+      - userId
+      - postId
+      properties:
+        content:
+          type: string
+          minLength: 1
+          maxLength: 2000
+          example: ¡Sin duda, el mejor edificio de la universidad!
+          description: 'Ejemplo existente: Juan comenta la publicación de Nicolás.'
+        userId:
+          type: string
+          pattern: ^[a-fA-F0-9]{24}$
+          example: 6af25cf0fd2611c50ce23786
+        postId:
+          type: string
+          pattern: ^[a-fA-F0-9]{24}$
+          example: 6af28197fd2611c50ce23788
+    CommentCreated:
+      allOf:
+      - $ref: '#/components/schemas/Comment'
+      - type: object
+        description: Comentario creado por Mongoose con timestamps.
+        properties:
+          createdAt:
+            type: string
+            format: date-time
+            example: '2026-11-09T15:30:00.000Z'
+          updatedAt:
+            type: string
+            format: date-time
+            example: '2026-11-09T15:30:00.000Z'
+    CommentCreatedResponse:
+      type: object
+      properties:
+        message:
+          type: string
+          example: Successfully created comment!!
+        comment:
+          $ref: '#/components/schemas/CommentCreated'
+      example:
+        message: Successfully created comment!!
+        comment:
+          _id: 6af286f7fd2611c50ce2378f
+          content: ¡Suerte en el parcial!
+          userId: 6af2573ffd2611c50ce23782
+          postId: 6af2836ffd2611c50ce2378b
+          createdAt: '2026-11-10T02:52:39.000Z'
+          updatedAt: '2026-11-10T02:52:39.000Z'
+    Post:
+      type: object
+      required:
+      - _id
+      - description
+      - userId
+      properties:
+        _id:
+          type: string
+          pattern: ^[a-fA-F0-9]{24}$
+          example: 6af28197fd2611c50ce23788
+        description:
+          type: string
+          example: El mejor edificio de la universidad.
+        userId:
+          type: string
+          pattern: ^[a-fA-F0-9]{24}$
+          example: 6af2573ffd2611c50ce23782
+        tags:
+          type: array
+          items:
+            type: string
+            pattern: ^[a-fA-F0-9]{24}$
+            example: 6af2823cfd2611c50ce23789
+    CreatePost:
+      type: object
+      required:
+      - description
+      - userId
+      properties:
+        description:
+          type: string
+          minLength: 1
+          maxLength: 2000
+          example: El mejor edificio de la universidad.
+        userId:
+          type: string
+          pattern: ^[a-fA-F0-9]{24}$
+          example: 6af25cf0fd2611c50ce23786
+        tagIds:
+          type: array
+          uniqueItems: true
+          description: Array opcional de ObjectId de etiquetas existentes.
+          items:
+            type: string
+            pattern: ^[a-fA-F0-9]{24}$
+          example:
+          - 6af2823cfd2611c50ce23789
+          - 6af28243fd2611c50ce2378a
+    PostCreatedResponse:
+      type: object
+      properties:
+        message:
+          type: string
+          example: Post successfully created!
+        post:
+          $ref: '#/components/schemas/PostCreated'
+        tags:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tag'
+    PostCreated:
+      allOf:
+      - $ref: '#/components/schemas/Post'
+      - type: object
+        properties:
+          createdAt:
+            type: string
+            format: date-time
+            example: '2026-11-09T15:30:00.000Z'
+          updatedAt:
+            type: string
+            format: date-time
+            example: '2026-11-09T15:30:00.000Z'
+    PostUser:
+      type: object
+      properties:
+        _id:
+          type: string
+          pattern: ^[a-fA-F0-9]{24}$
+          example: 6af2573ffd2611c50ce23782
+        nickName:
+          type: string
+          example: Juan
+    PostListItem:
+      type: object
+      properties:
+        _id:
+          type: string
+          pattern: ^[a-fA-F0-9]{24}$
+          example: 6af2836fd2611c50ce2378b
+        description:
+          type: string
+          example: El mejor edificio de la universidad.
+        user:
+          $ref: '#/components/schemas/PostUser'
+        tags:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tag'
+          example:
+          - _id: 6af2823cfd2611c50ce23789
+            name: Universidad
+          - _id: 6af28243fd2611c50ce2378a
+            name: Unahur
+    PostDetail:
+      type: object
+      description: 'Post with its associated user, visible comments, tags and images.
+
+        '
+      properties:
+        _id:
+          type: string
+          pattern: ^[a-fA-F0-9]{24}$
+          example: 6af28197fd2611c50ce23788
+        description:
+          type: string
+          example: El mejor edificio de la universidad.
+        user:
+          $ref: '#/components/schemas/PostUser'
+        comments:
+          type: array
+          description: Solo incluye comentarios cuyo virtual isVisible es verdadero; COMMENT_MAX_AGE_MONTHS se configura en el entorno.
+          items:
+            $ref: '#/components/schemas/Comment'
+          example:
+          - _id: 6af2869efd2611c50ce2378e
+            content: ¡Sin duda, el mejor edificio!
+            userId: 6af25cf0fd2611c50ce23786
+            postId: 6af28197fd2611c50ce23788
+        tags:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tag'
+          example:
+          - _id: 6af2823cfd2611c50ce23789
+            name: Universidad
+          - _id: 6af28243fd2611c50ce2378a
+            name: Unahur
+        images:
+          type: array
+          items:
+            $ref: '#/components/schemas/PostImage'
+          example:
+          - _id: 6af2826dfd2611c50ce2378c
+            url: /uploads/posts/1794278950602-670379254.jpg
+            postId: 6af28197fd2611c50ce23788
+      example:
+        _id: 6af28197fd2611c50ce23788
+        description: El mejor edificio de la universidad.
+        user:
+          _id: 6af2573ffd2611c50ce23782
+          nickName: Juan
+        comments:
+        - _id: 6af2869efd2611c50ce2378e
+          content: ¡Sin duda, el mejor edificio!
+          userId: 6af25cf0fd2611c50ce23786
+          postId: 6af28197fd2611c50ce23788
+        tags:
+        - _id: 6af2823cfd2611c50ce23789
+          name: Universidad
+        - _id: 6af28243fd2611c50ce2378a
+          name: Unahur
+        images:
+        - _id: 6af2826dfd2611c50ce2378c
+          url: /uploads/posts/1794278950602-670379254.jpg
+          postId: 6af28197fd2611c50ce23788
+    AddPostTags:
+      type: object
+      required:
+      - tagIds
+      properties:
+        tagIds:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          description: ObjectId de etiquetas existentes que se asociarán a la publicación.
+          items:
+            type: string
+            pattern: ^[a-fA-F0-9]{24}$
+          example:
+          - 6af2586bfd2611c50ce23783
+    PostTagsResponse:
+      type: object
+      properties:
+        message:
+          type: string
+          example: Tags successfully associated with the post.
+        tags:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tag'
+  responses:
+    InvalidId:
+      description: El identificador proporcionado no es un ObjectId válido de MongoDB.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: The ID must be a valid ObjectId.
+    InvalidUserData:
+      description: Invalid user data.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ValidationError'
+          examples:
+            nicknameRequired:
+              summary: Nickname is mandatory
+              value:
+                message: Invalid data.
+                error: The nickname is mandatory.
+            nicknameTooShort:
+              summary: Nickname too short
+              value:
+                message: Invalid data.
+                error: The nickname must be at least 3 characters.
+            nicknameTooLong:
+              summary: Nickname too long
+              value:
+                message: Invalid data.
+                error: The nickname cannot exceed 30 characters.
+            invalidEmail:
+              summary: Invalid email format
+              value:
+                message: Invalid data.
+                error: The email must have a valid format.
+            emailRequired:
+              summary: Email is mandatory
+              value:
+                message: Invalid data.
+                error: Email is mandatory.
+            passwordTooShort:
+              summary: Password too short
+              value:
+                message: Invalid data.
+                error: The password must be at least 8 characters.
+            invalidPassword:
+              summary: Invalid password format
+              value:
+                message: Invalid data.
+                error: The password must contain at least one uppercase letter, one number, one special character
+                  and no spaces.
+            passwordRequired:
+              summary: Password is mandatory
+              value:
+                message: Invalid data.
+                error: The password is mandatory.
+    InvalidTagData:
+      description: Invalid tag data.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ValidationError'
+          examples:
+            nameRequired:
+              summary: Name is mandatory
+              value:
+                message: Invalid data.
+                error: The name is mandatory.
+            nameEmpty:
+              summary: Name cannot be empty
+              value:
+                message: Invalid data.
+                error: The name cannot be empty.
+            nameTooShort:
+              summary: Name too short
+              value:
+                message: Invalid data.
+                error: The name must have at least 2 characters.
+            nameTooLong:
+              summary: Name too long
+              value:
+                message: Invalid data.
+                error: The name cannot exceed 50 characters.
+    InvalidPostData:
+      description: Invalid post data.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ValidationError'
+          examples:
+            bodyMissing:
+              summary: Request body is missing
+              value:
+                message: Invalid data.
+                error: The description is mandatory.
+            descriptionRequired:
+              summary: Description is mandatory
+              value:
+                message: Invalid data.
+                error: The description is mandatory.
+            descriptionEmpty:
+              summary: Description cannot be empty
+              value:
+                message: Invalid data.
+                error: The description cannot be empty.
+            descriptionTooLong:
+              summary: Description too long
+              value:
+                message: Invalid data.
+                error: The description cannot exceed 2000 characters.
+            userIdRequired:
+              summary: User ID is mandatory
+              value:
+                message: Invalid data.
+                error: The user ID is mandatory.
+            invalidUserId:
+              summary: Invalid ObjectId
+              value:
+                message: Invalid data.
+                error: The user ID must be a valid ObjectId.
+            negativeUserId:
+              summary: Invalid ObjectId
+              value:
+                message: Invalid data.
+                error: The user ID must be a valid ObjectId.
+            invalidTagIds:
+              summary: tagIds must be an array
+              value:
+                message: Invalid data.
+                error: tagIds must be an array.
+            duplicateTagIds:
+              summary: Repeated tag IDs
+              value:
+                message: Invalid data.
+                error: Tag IDs cannot be repeated.
+    InvalidPostTagsData:
+      description: Invalid tag IDs for a post.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ValidationError'
+          examples:
+            tagIdsRequired:
+              summary: tagIds is mandatory
+              value:
+                message: Invalid data.
+                error: tagIds is mandatory.
+            invalidTagIds:
+              summary: tagIds must be an array
+              value:
+                message: Invalid data.
+                error: tagIds must be an array.
+            emptyTagIds:
+              summary: At least one tag ID is required
+              value:
+                message: Invalid data.
+                error: At least one tag ID is required.
+            duplicateTagIds:
+              summary: Repeated tag IDs
+              value:
+                message: Invalid data.
+                error: Tag IDs cannot be repeated.
+    InvalidPostImageData:
+      description: Archivo faltante, tipo MIME incorrecto, contenido que no es imagen, archivo mayor a 5 MB o postId inválido. Se aceptan JPEG, PNG, GIF y WebP validados por contenido.
+      content:
+        application/json:
+          schema:
+            oneOf:
+            - $ref: '#/components/schemas/Error'
+            - $ref: '#/components/schemas/ValidationError'
+          examples:
+            imageRequired:
+              summary: Image file is missing
+              value:
+                message: An image file is required.
+            imageContentInvalid:
+              summary: Unsupported image content
+              value:
+                message: The file content is not a supported image.
+            imageTypeInvalid:
+              summary: Declared file type is not an image
+              value:
+                message: The file must be an image.
+            postIdRequired:
+              summary: Post ID is mandatory
+              value:
+                message: Invalid data.
+                error: The post ID is mandatory.
+            invalidPostId:
+              summary: Invalid ObjectId
+              value:
+                message: Invalid data.
+                error: The post ID must be a valid ObjectId.
+            negativePostId:
+              summary: Invalid ObjectId
+              value:
+                message: Invalid data.
+                error: The post ID must be a valid ObjectId.
+    InvalidCommentData:
+      description: Invalid comment data.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ValidationError'
+          examples:
+            contentRequired:
+              summary: Content is mandatory
+              value:
+                message: Invalid data.
+                error: The content is mandatory.
+            contentEmpty:
+              summary: Content cannot be empty
+              value:
+                message: Invalid data.
+                error: The content cannot be empty.
+            contentTooLong:
+              summary: Content too long
+              value:
+                message: Invalid data.
+                error: The content cannot exceed 2000 characters.
+            userIdRequired:
+              summary: User ID is mandatory
+              value:
+                message: Invalid data.
+                error: The user ID is mandatory.
+            invalidUserId:
+              summary: Invalid ObjectId
+              value:
+                message: Invalid data.
+                error: The user ID must be a valid ObjectId.
+            negativeUserId:
+              summary: Invalid ObjectId
+              value:
+                message: Invalid data.
+                error: The user ID must be a valid ObjectId.
+            postIdRequired:
+              summary: Post ID is mandatory
+              value:
+                message: Invalid data.
+                error: The post ID is mandatory.
+            invalidPostId:
+              summary: Invalid ObjectId
+              value:
+                message: Invalid data.
+                error: The post ID must be a valid ObjectId.
+            negativePostId:
+              summary: Invalid ObjectId
+              value:
+                message: Invalid data.
+                error: The post ID must be a valid ObjectId.
+    UserNotFound:
+      description: User not found.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: User not found.
+    EmailConflict:
+      description: El nickname o email ya se encuentra registrado.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: The email or nickname is already registered.
+    ErrorCreatingUser:
+      description: Error creating the user.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Error creating the user.
+    ErrorGettingUsers:
+      description: Error getting users.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Error getting users.
+    ErrorGettingUser:
+      description: Error getting user.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Error getting user.
+    ErrorUpdatingUser:
+      description: Error updating user.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Error updating user.
+    ErrorDeletingUser:
+      description: Error deleting user.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Error deleting user.
+    ErrorCheckingUserEmail:
+      description: Error checking user email.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Error checking user email.
+    PostNotFound:
+      description: Post not found.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Post not found.
+    PostTagsNotFound:
+      description: One or more tags were not found.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: One or more tags were not found.
+    ErrorCreatingPost:
+      description: Error creating post.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Error creating post.
+    ErrorGettingPosts:
+      description: Error getting posts.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Error getting posts.
+    ErrorGettingPost:
+      description: Error getting post.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Error getting post.
+    ErrorGettingTags:
+      description: Error getting tags.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Error getting tags.
+    ErrorDeletingPost:
+      description: Error deleting post.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Error deleting post.
+    ErrorAddingTags:
+      description: Error associating tags with the post.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Error associating tags with the post.
+    CommentNotFound:
+      description: Comment not found.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Comment not found.
+    ErrorCreatingComment:
+      description: Error creating comment.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Error creating comment.
+    ErrorGettingComments:
+      description: Error getting comments.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Error getting comments.
+    ErrorGettingComment:
+      description: Error getting comment.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Error getting comment.
+    ErrorDeletingComment:
+      description: Error deleting comment.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Error deleting comment.
+    PostImageNotFound:
+      description: Post image not found.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: PostImage not found.
+    ErrorCreatingPostImage:
+      description: Error creating postImage.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Error creating postImage.
+    ErrorGettingPostImages:
+      description: Error getting postImages.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Error getting postImages.
+    ErrorGettingPostImage:
+      description: Error getting postImage.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Error getting postImage.
+    ErrorDeletingPostImage:
+      description: Error deleting postImage.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Error deleting postImage.
+    TagNotFound:
+      description: Tag not found.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Tag not found.
+    TagConflict:
+      description: Tag name already registered.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: The tag name is already registered.
+    ErrorCreatingTag:
+      description: Error creating tag.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Error creating tag.
+    ErrorCheckingTagName:
+      description: Error checking tag name.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Error checking tag name.
+    ErrorGettingTag:
+      description: Error getting tag.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Error getting tag.
+    ErrorGettingAllTags:
+      description: Error getting Tags.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Error getting Tags.
+    ErrorDeletingTag:
+      description: Error deleting tag.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Error deleting tag.
+    UserConflict:
+      description: El nickname o el email ya se encuentra registrado.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            nicknameConflict:
+              summary: Nickname duplicado
+              value:
+                message: The nickname is already registered.
+            emailConflict:
+              summary: Email duplicado
+              value:
+                message: The email is already registered.
